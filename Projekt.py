@@ -1,4 +1,4 @@
-\def rozdziel(tekst):
+def rozdziel(tekst):
     elementy = []
     i = 0
     while i < len(tekst):
@@ -13,7 +13,7 @@
                 while i < len(tekst) and (tekst[i].isdigit() or tekst[i] == "."):
                     liczba += tekst[i]
                     i += 1
-                if liczba == "-":
+                if liczba == "-" or liczba.count(".") > 1 or liczba == "-.":
                     return None
                 elementy.append(liczba)
             else:
@@ -24,6 +24,8 @@
             while i < len(tekst) and (tekst[i].isdigit() or tekst[i] == "."):
                 liczba += tekst[i]
                 i += 1
+            if liczba == "." or liczba.count(".") > 1:
+                return None
             elementy.append(liczba)
         else:
             return None
@@ -56,10 +58,6 @@ def na_onp(elementy):
             poprzedni_op = True
         else:
             if not poprzedni_op:
-                return None
-            try:
-                float(el)
-            except ValueError:
                 return None
             wyjscie.append(el)
             poprzedni_op = False
@@ -100,12 +98,12 @@ while True:
     wpis = input("Wejście: ")
     if not wpis.strip():
         continue
-    if wpis.strip().lower() == "koniec":
+    if wpis.strip() == "koniec":
         break
     el = rozdziel(wpis)
     onp = na_onp(el) if el else None
     if not onp:
-        print("Błąd: niepoprawne wyrażenie.")
+        print("Błąd")
         continue
     wynik = policz(onp)
     if wynik == "zero":
