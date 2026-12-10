@@ -6,14 +6,14 @@ def rozdziel(tekst):
         if znak == " ":
             i += 1
         elif znak in "+-*/()":
-            ujemny = znak == "-" and (not elementy or elementy[-1] in "+-*/(")
+            ujemny = znak == "-" and (not elementy or elementy[-1] in "+-*/(") # sprawdza po krótce czy minus oznacza liczbe ujemna
             if ujemny:
                 i += 1
                 liczba = "-"
                 while i < len(tekst) and (tekst[i].isdigit() or tekst[i] == "."):
                     liczba += tekst[i]
                     i += 1
-                if liczba == "-" or liczba.count(".") > 1 or liczba == "-.":
+                if liczba == "-" or liczba.count(".") > 1 or liczba == "-.": # odrzuca jesli jest blędny zapis liczby ujemnej
                     return None
                 elementy.append(liczba)
             else:
@@ -24,7 +24,7 @@ def rozdziel(tekst):
             while i < len(tekst) and (tekst[i].isdigit() or tekst[i] == "."):
                 liczba += tekst[i]
                 i += 1
-            if liczba == "." or liczba.count(".") > 1:
+            if liczba == "." or liczba.count(".") > 1: # odrzuca jedna kropke lub wiele kropek
                 return None
             elementy.append(liczba)
         else:
@@ -52,7 +52,7 @@ def na_onp(elementy):
         elif el in "+-*/":
             if poprzedni_op:
                 return None
-            while stos and stos[-1] in waga and waga[stos[-1]] >= waga[el]:
+            while stos and stos[-1] in waga and waga[stos[-1]] >= waga[el]:  # zdejmij operatory o wyzszym lub równym priorytecie
                 wyjscie.append(stos.pop())
             stos.append(el)
             poprzedni_op = True
